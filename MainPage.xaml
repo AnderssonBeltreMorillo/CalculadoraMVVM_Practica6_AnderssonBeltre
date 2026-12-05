@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Practica6_CalculadoraMVVM_AnderssonBeltre.ViewModels"
+             x:Class="Practica6_CalculadoraMVVM_AnderssonBeltre.MainPage"
+             Title="Calculadora MVVM"
+             BackgroundColor="White">
+
+    <ContentPage.BindingContext>
+        <vm:CalculadoraViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid Padding="20"
+          RowSpacing="10"
+          ColumnSpacing="10"
+          RowDefinitions="Auto,*,*,*,*,*,Auto"
+          ColumnDefinitions="*,*,*,*">
+
+        <!-- Fila 0: Display -->
+        <Frame Grid.Row="0" Grid.ColumnSpan="4"
+               BackgroundColor="#F2F2F2"
+               BorderColor="#CCCCCC"
+               Padding="15"
+               CornerRadius="10"
+               Margin="0,0,0,10">
+            <Label Text="{Binding Display}"
+                   FontSize="48"
+                   FontAttributes="Bold"
+                   HorizontalOptions="End"
+                   VerticalOptions="Center"
+                   TextColor="Black"
+                   LineBreakMode="NoWrap"/>
+        </Frame>
+
+        <!-- Fila 1: C, ÷, ×, - -->
+        <Button Grid.Row="1" Grid.Column="0" Text="C" FontSize="24" FontAttributes="Bold"
+                BackgroundColor="#D32F2F" TextColor="White"
+                Command="{Binding ClearCommand}"/>
+
+        <Button Grid.Row="1" Grid.Column="1" Text="÷" FontSize="24" FontAttributes="Bold"
+                BackgroundColor="#333333" TextColor="White"
+                Command="{Binding OperatorCommand}" CommandParameter="÷"/>
+
+        <Button Grid.Row="1" Grid.Column="2" Text="×" FontSize="24" FontAttributes="Bold"
+                BackgroundColor="#333333" TextColor="White"
+                Command="{Binding OperatorCommand}" CommandParameter="×"/>
+
+        <Button Grid.Row="1" Grid.Column="3" Text="-" FontSize="24" FontAttributes="Bold"
+                BackgroundColor="#333333" TextColor="White"
+                Command="{Binding OperatorCommand}" CommandParameter="-"/>
+
+        <!-- Fila 2: 7, 8, 9, + -->
+        <Button Grid.Row="2" Grid.Column="0" Text="7" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="7"/>
+
+        <Button Grid.Row="2" Grid.Column="1" Text="8" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="8"/>
+
+        <Button Grid.Row="2" Grid.Column="2" Text="9" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="9"/>
+
+        <Button Grid.Row="2" Grid.Column="3" Text="+" FontSize="24" FontAttributes="Bold"
+                BackgroundColor="#333333" TextColor="White"
+                Command="{Binding OperatorCommand}" CommandParameter="+"/>
+
+        <!-- Fila 3: 4, 5, 6 -->
+        <Button Grid.Row="3" Grid.Column="0" Text="4" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="4"/>
+
+        <Button Grid.Row="3" Grid.Column="1" Text="5" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="5"/>
+
+        <Button Grid.Row="3" Grid.Column="2" Text="6" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="6"/>
+
+        <!-- Fila 4: 1, 2, 3 -->
+        <Button Grid.Row="4" Grid.Column="0" Text="1" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="1"/>
+
+        <Button Grid.Row="4" Grid.Column="1" Text="2" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="2"/>
+
+        <Button Grid.Row="4" Grid.Column="2" Text="3" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="3"/>
+
+        <!-- Fila 5: 0 (ColumnSpan=2), ., = (RowSpan=3 desde fila 3) -->
+        <Button Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Text="0" FontSize="24"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="0"/>
+
+        <Button Grid.Row="5" Grid.Column="2" Text="." FontSize="24" FontAttributes="Bold"
+                BackgroundColor="#CCCCCC" TextColor="Black"
+                Command="{Binding NumberCommand}" CommandParameter="."/>
+
+        <Button Grid.Row="3" Grid.Column="3" Grid.RowSpan="3" Text="=" FontSize="32" FontAttributes="Bold"
+                BackgroundColor="#0056B3" TextColor="White"
+                Command="{Binding EqualsCommand}"/>
+
+        <!-- Fila 6: BONUS Historial de Operaciones -->
+        <Frame Grid.Row="6" Grid.ColumnSpan="4" BackgroundColor="#F2F2F2" BorderColor="#CCCCCC" Padding="10" CornerRadius="8" Margin="0,10,0,0">
+            <StackLayout Spacing="5">
+                <Label Text="Historial de Operaciones:" FontSize="14" FontAttributes="Bold" TextColor="#0056B3"/>
+                <ListView ItemsSource="{Binding Historial}" HeightRequest="110" SeparatorColor="#CCCCCC">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextCell Text="{Binding .}" TextColor="Black"/>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackLayout>
+        </Frame>
+
+    </Grid>
+</ContentPage>
